@@ -1,0 +1,13 @@
+name: ci
+on: [push]
+env:
+  S3_BUCKET: test-bucket
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      GRPC_TIMEOUT_MS: "500"
+    steps:
+      - run: npm test
+        env:
+          TEST_DB_URL: postgres://ci/test

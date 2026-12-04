@@ -1,0 +1,5 @@
+services:
+  jobs:
+    build: ./jobs
+    environment:
+      - LOG_LEVEL=debug

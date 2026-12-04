@@ -1,0 +1,24 @@
+12 variables usadas · 10 declaradas · 6 faltantes · 3 sólo en CI · 4 muertas · 2 dinámicas
+
+faltan en .env.example / compose / CI:
+  DATABASE_URL  ← api/src/main.rs:5
+  DEPLOY_TARGET (tiene default)  ← scripts/deploy.sh:5
+  PAYMENTS_API_KEY  ← payments/main.go:10
+  REDIS_URL  ← jobs/worker.py:14
+  STRIPE_SECRET  ← web/src/config.ts:2
+  VITE_SENTRY_DSN  ← web/src/config.ts:3
+
+sólo declaradas en CI (en local fallan):
+  GRPC_TIMEOUT_MS  ← payments/main.go:12
+  S3_BUCKET  ← jobs/worker.py:15
+  TEST_DB_URL  ← web/src/config.ts:4
+
+muertas (declaradas, nadie las lee):
+  LEGACY_FTP_HOST  (.env.example:4)
+  UNUSED_PORT  (.env.example:5)
+  OLD_FEATURE_FLAG  (.env.example:6)
+  MAILGUN_KEY  (services/worker/.env.sample:1)
+
+lecturas dinámicas (no verificables):
+  api/src/main.rs:8
+  jobs/worker.py:17
